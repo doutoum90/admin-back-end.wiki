@@ -1,7 +1,7 @@
 
 Cloud local simulant le fonctionnement d'un cloud AWS permettant de tester/développer sans connexion extérieur requise. 
 
-- Créer un fichier `docker-compose.yaml` content le code ci-dessous
+## 1- Créer un fichier `docker-compose.yaml` content le code ci-dessous
 ```yaml
 version: "3.5"
 
@@ -52,9 +52,12 @@ networks:
     name: pdi
 
 ```
-- S'assurer que docker avec `docker version` soit installé sinon s'inspirer de cet [article](https://docs.docker.com/engine/install/)
-- S'assurer que docker-compose `docker-compose version` soient installés sinon  s'inspirer de cet [article](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-compose-on-ubuntu-20-04-fr).
-- démarrer les containers avec cette commande
+## 2- Installation de docker
+S'assurer que docker avec `docker version` soit installé sinon s'inspirer de cet [article](https://docs.docker.com/engine/install/)
+## 3- Installation de docker-compose
+S'assurer que docker-compose `docker-compose version` soient installés sinon  s'inspirer de cet [article](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-compose-on-ubuntu-20-04-fr).
+## 4- démarrage des containers
+démarrer les containers avec cette commande
 
 ```bash
 $ docker-compose up
@@ -64,7 +67,8 @@ Une fois le demarrage terminé, nous aurons les containers suivants:
    2. Kafka
    3. localstack
 
-- S'assurer que les trois containers soit démarrés avec cette commande
+## 5- Vérification des containers
+S'assurer que les trois containers soit démarrés avec cette commande
 ```bash
 $ docker ps
 ````

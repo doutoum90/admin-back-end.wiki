@@ -1,32 +1,71 @@
 
 Cloud local simulant le fonctionnement d'un cloud AWS permettant de tester/développer sans connexion extérieur requise. 
 
-## Installation
+- Créer un fichier `docker-compose.yaml` content le code ci-dessous
+```yaml
+version: "3.5"
 
-- Récupérer un projet depuis un repo Gitlab → en plus de LocalStack le repo émule également un Zookeeper/Kafka local ainsi que MongoDB. 
-- Installer Docker & docker-compose.
-- Se placer sur le projet voulu (PDI / SFCC-Facade / Get-Media) et lancer les applications voulues → docker-compose up <application>
+services:
+  zookeeper:
+    image: bitnami/zookeeper:3.6.3
+    container_name: zookeeper_pdi
+    ports:
+      - 2181:2181
+    environment:
+      - ALLOW_ANONYMOUS_LOGIN=yes
 
-Par exemple, pour tester kafka-to-pim on a besoin de LocalStack et Kafka → docker-compose up localstack kafka
+  kafka:
+    image: bitnami/kafka:2.8.0
+    container_name: kafka_pdi
+    ports:
+      - 9092:9092
+    depends_on:
+      - zookeeper
+    environment:
+      - KAFKA_BROKER_ID=1
+      - KAFKA_PORT=9092
+      - KAFKA_CFG_ADVERTISED_LISTENERS=PLAINTEXT://127.0.0.1:9092
+      - KAFKA_CFG_LISTENERS=PLAINTEXT://:9092
+      - KAFKA_CFG_ZOOKEEPER_CONNECT=zookeeper:2181
+      - KAFKA_CFG_AUTO_CREATE_TOPICS_ENABLE=true
+      - ALLOW_PLAINTEXT_LISTENER=yes
+    volumes:
+      - ./kafka:/kafka
 
-## Utilisation
-### Envoyer un message sur la Queue SQS
+  localstack:
+    image: localstack/localstack:0.12.12
+    container_name: localstack_pdi
+    ports:
+      - 4566:4566
+      - 4571:4571
+    environment:
+      - SERVICES=sqs,s3
+      - DEFAULT_REGION=eu-west-1
+      - DEBUG=1
+    volumes:
+      - "./.localstack:/tmp/localstack"
+      - ./aws:/docker-entrypoint-initaws.d
+      - "/var/run/docker.sock:/var/run/docker.sock"
 
-Installer [awscli](https://docs.aws.amazon.com/fr_fr/cli/latest/userguide/install-cliv2-linux.html)
+networks:
+  default:
+    name: pdi
 
-Utiliser la commande suivante pour envoyer un message :
+```
+- S'assurer que docker avec `docker version` soit installé sinon s'inspirer de cet [article](https://docs.docker.com/engine/install/)
+- S'assurer que docker-compose `docker-compose version` soient installés sinon  s'inspirer de cet [article](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-compose-on-ubuntu-20-04-fr).
+- démarrer les containers avec cette commande
+
 ```bash
-aws --endpoint-url=http://localhost:4566 sqs send-message --queue-url http://localhost:4566/000000000000/dam --message-body '<sqsMockMessageFormatted.json>' 
+$ docker-compose up
 ```
-Avec sqsMockMessageFormatted.json un json mock au format attendu par le DAM (copier/coller dans la commande)
+Une fois le demarrage terminé, nous aurons les containers suivants:
+   1. Zookeeper
+   2. Kafka
+   3. localstack
 
-Pour être accepté par le DAM la valeur de Message doit être un string. Pour formater rapidement j'ai utilisé ce convertisseur en ligne.
-```json
-{
-    "Message": "some message here",
-    "Subject": "asset_bank.media.create"
-}
-```
-
-
+- S'assurer que les trois containers soit démarrés avec cette commande
+```bash
+$ docker ps
+````
 

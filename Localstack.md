@@ -1,7 +1,8 @@
 
 Cloud local simulant le fonctionnement d'un cloud AWS permettant de tester/développer sans connexion extérieur requise. 
 
-## 1- Créer un fichier `docker-compose.yaml` content le code ci-dessous
+## 1- Création du fichier `docker-compose.yaml`
+Créer un fichier `docker-compose.yaml` content le code ci-dessous
 ```yaml
 version: "3.5"
 

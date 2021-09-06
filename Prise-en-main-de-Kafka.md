@@ -1,13 +1,13 @@
 Une fois le localstack démarré, se positionne d'abord dans le conteneur Kafka et tester quelques fonctionnalités en suivant ce petit tutoriel.
 
-## Se positionner dans le conteneur kafka et dans le bon dossier (/opt/bitnami/kafka)
+## 1- Se positionner dans le conteneur kafka et dans le bon dossier (/opt/bitnami/kafka)
 ```bash
 $ exec -it kafka_pdi /bin/sh
 
 $ cd ./opt/bitnami/kafka
 ```
 
-## Créer 3 topics Kafka ayant des noms test, demo, produit.
+## 2- Créer 3 topics Kafka ayant des noms test, demo, produit.
 
 Nous utilisons `kafka-topics.sh` dans `/opt/bitnami/kafka/bin`
 
@@ -24,14 +24,14 @@ $ ./bin/kafka-topics.sh --create  --zookeeper zookeeper_pdi:2181 --replication-
 $ ./bin/kafka-topics.sh --create  --zookeeper zookeeper_pdi:2181 --replication-factor 1 --partitions 100 --topic produit
 ```
 
-## Lister tous les topics existants
+## 3- Lister tous les topics existants
 Lui indiquer clairement
 - le moteur zookeeper (s'assurer que le conteneur soit démarré)
 ```bash
 $ ./bin/kafka-topics.sh --list --zookeeper zookeeper_pdi:2181
 ```
 
-## Montrer plus de détails sur topic test
+## 4- Montrer plus de détails sur topic test
 
 Lui indiquer clairement
 - le nom du topic en question
@@ -40,14 +40,14 @@ Lui indiquer clairement
 $ ./bin/kafka-topics.sh --describe --topic test --bootstrap-server localhost:9092
 ```
 
-## Suppression des topic demo et produit
+## 5- Suppression des topic demo et produit
 ```bash
 $ ./bin/kafka-topics.sh --delete --zookeeper localhost:9092 --topic demo
 
 $ ./bin/kafka-topics.sh --delete --zookeeper localhost:9092 --topic produit
 ```
 
-## Démarrer la console du producteur (ouvrir un nouveau terminal)
+## 6- Démarrer la console du producteur (ouvrir un nouveau terminal)
 
 Nous utilisons `kafka-console-producer.sh` dans `/opt/bitnami/kafka/bin`
 
@@ -60,7 +60,7 @@ $ cd ./opt/bitnami/kafka
 $ ./bin/kafka-console-producer.sh --topic test --bootstrap-server localhost:9092
 ```
 
-## Démarrer la console du consommateur (ouvrir un nouveau terminal)
+## 7- Démarrer la console du consommateur (ouvrir un nouveau terminal)
 
 Nous utilisons `kafka-console-consumer.sh` dans `/opt/bitnami/kafka/bin`
 

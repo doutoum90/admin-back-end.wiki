@@ -1,6 +1,7 @@
 Un petit tutoriel pour montrer l'utilisation de SQS.
 
-## 1- S'assurer d'assurer d'avoir awscli installé avant, sinon suivre cet article
+## 1- installation de aws
+S'assurer d'assurer d'avoir [awscli](https://docs.aws.amazon.com/fr_fr/cli/latest/userguide/cli-chap-install.html) installé avant, sinon suivre cet article
 
 ## 2- Création d'un queue ayant un nom test
 ```bash

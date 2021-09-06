@@ -1,13 +1,15 @@
 Une fois le localstack démarré, se positionne d'abord dans le conteneur Kafka et tester quelques fonctionnalités en suivant ce petit tutoriel.
 
-## 1- Se positionner dans le conteneur kafka et dans le bon dossier (/opt/bitnami/kafka)
+## 1- Positionnement dans le container
+Se positionner dans le conteneur kafka et dans le bon dossier (/opt/bitnami/kafka)
 ```bash
 $ exec -it kafka_pdi /bin/sh
 
 $ cd ./opt/bitnami/kafka
 ```
 
-## 2- Créer 3 topics Kafka ayant des noms test, demo, produit.
+## 2- Création des topics
+Créer 3 topics Kafka ayant des noms test, demo, produit.
 
 Nous utilisons `kafka-topics.sh` dans `/opt/bitnami/kafka/bin`
 
